@@ -36,9 +36,14 @@ The response includes a paginated list of registration opportunities with schedu
       "free": false
     }
   ],
-  "meta": { "current_page": 1, "last_page": 1, "per_page": 30, "total": 4 }
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 30,
+  "total": 4
 }
 ```
+
+> **This list is paged.** It returns 30 records per page by default. Set `page[size]` (up to 500) and `page[number]`, and keep requesting pages until `current_page` equals `last_page`. See [Pagination](../using-the-api.md#pagination).
 
 ## 2. Filter by availability and status
 

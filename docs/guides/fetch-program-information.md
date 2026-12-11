@@ -42,6 +42,8 @@ The response includes a paginated array of programs with capacity, scheduling, a
 }
 ```
 
+> **This list is paged.** It returns 30 records per page by default. Set `page[size]` (up to 500) and `page[number]`, and keep requesting pages until `current_page` equals `last_page`. See [Pagination](../using-the-api.md#pagination).
+
 ## 2. Filter and sort results
 
 You can narrow results by status, search query, date range, and more. Combine filters to match your exact needs.
@@ -55,8 +57,6 @@ curl -X GET "https://api.getcommunal.com/api/parent_programs?filter[status]=acti
 ```
 
 Available filters include `status` (active, archived, draft — comma-separated), `query` (searches the title), `open` (currently accepting registration), `upcoming` (registration opens in the future), `ongoing`, and `between` (date range on registration dates). Sort options are `recommended` (default), `closest_starting_date`, `alphabetical`, and `created_at`.
-
-> **Note:** Pagination defaults to 30 items per page. Use `page[size]` and `page[number]` to control page size and offset.
 
 ## 3. Get a single program
 

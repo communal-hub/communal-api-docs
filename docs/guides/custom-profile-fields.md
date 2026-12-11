@@ -170,7 +170,9 @@ curl -X GET "https://api.getcommunal.com/api/custom_profile_field_values?filter[
 
 ## 5. Page through results
 
-Both endpoints return a paginated list. The pagination metadata sits at the top level of the response, alongside `data`:
+Both endpoints return a paginated list of 30 records per page by default. To get more, pass `page[size]` (up to 500) and step through pages with `page[number]`, starting at 1. See [Pagination](../using-the-api.md#pagination) for a full example.
+
+The pagination metadata sits at the top level of the response, alongside `data`:
 
 - **`current_page`** — the page you're on.
 - **`last_page`** — the final page number.
@@ -178,7 +180,7 @@ Both endpoints return a paginated list. The pagination metadata sits at the top 
 - **`total`** — the total number of matching records.
 - **`from`** / **`to`** — the range of records on the current page.
 
-Use `last_page` and `total` to decide whether you need to fetch additional pages.
+Keep requesting pages until `current_page` equals `last_page`.
 
 > **Note:** These endpoints are read-only. Custom profile field values are created and edited within the Communal platform; the API exposes them so you can retrieve and sync them into external systems.
 

@@ -37,9 +37,14 @@ The response includes a paginated list of signup records, each with participant 
       "created_at": "2025-05-20T14:30:00.000000Z"
     }
   ],
-  "meta": { "current_page": 1, "last_page": 1, "per_page": 30, "total": 12 }
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 30,
+  "total": 12
 }
 ```
+
+> **This list is paged.** It returns 30 records per page by default. Set `page[size]` (up to 500) and `page[number]`, and keep requesting pages until `current_page` equals `last_page`. See [Pagination](../using-the-api.md#pagination).
 
 To get signups across all sessions of a parent program, filter by the parent instead:
 
