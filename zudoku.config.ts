@@ -12,6 +12,83 @@ const config: ZudokuConfig = {
       "alt": "Communal Platform API",
       "width": 160,
       "href": "/"
+    },
+    "footer": {
+      "columns": [
+        {
+          "title": "Communal",
+          "links": [
+            {
+              "label": "Communal home",
+              "href": "https://getcommunal.com"
+            },
+            {
+              "label": "Developers",
+              "href": "https://getcommunal.com/developers"
+            },
+            {
+              "label": "Book a demo",
+              "href": "https://getcommunal.com/demo"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "theme": {
+    "light": {
+      "background": "#ffffff",
+      "foreground": "#111827",
+      "card": "#ffffff",
+      "cardForeground": "#111827",
+      "popover": "#ffffff",
+      "popoverForeground": "#111827",
+      "primary": "#146a9b",
+      "primaryForeground": "#ffffff",
+      "secondary": "#f3f4f6",
+      "secondaryForeground": "#111827",
+      "muted": "#f9fafb",
+      "mutedForeground": "#4b5563",
+      "accent": "#e8f4fb",
+      "accentForeground": "#0f5075",
+      "destructive": "#dc2626",
+      "destructiveForeground": "#ffffff",
+      "border": "#e5e7eb",
+      "input": "#d1d5db",
+      "ring": "#1984c4",
+      "radius": "0.5rem"
+    },
+    "dark": {
+      "background": "#111827",
+      "foreground": "#f9fafb",
+      "card": "#111827",
+      "cardForeground": "#f9fafb",
+      "popover": "#1f2937",
+      "popoverForeground": "#f9fafb",
+      "primary": "#5ab4e1",
+      "primaryForeground": "#111827",
+      "secondary": "#1f2937",
+      "secondaryForeground": "#f9fafb",
+      "muted": "#1f2937",
+      "mutedForeground": "#9ca3af",
+      "accent": "#0a3350",
+      "accentForeground": "#d2eaf7",
+      "destructive": "#dc2626",
+      "destructiveForeground": "#ffffff",
+      "border": "#374151",
+      "input": "#4b5563",
+      "ring": "#5ab4e1",
+      "radius": "0.5rem"
+    },
+    "fonts": {
+      "sans": "Inter"
+    },
+    "customCss": {
+      "h1, h2, h3": {
+        "font-weight": "700",
+        "letter-spacing": "-0.025em",
+        "text-wrap": "balance"
+      }
     }
   },
   "metadata": {
