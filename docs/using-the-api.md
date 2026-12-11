@@ -8,17 +8,125 @@ This page describes patterns that repeat across the Communal Platform API. Alway
 - Unless noted otherwise, send and expect **JSON** with `Content-Type: application/json` where a body is required.
 - Authenticate with **Bearer** tokens as described in [Authentication](./authentication.md).
 
-## Pagination and list shapes
+## Pagination
 
-List responses are **not identical on every route**. Check the operation’s response schema in the reference.
+**List endpoints are paged by default.** Unless you ask for something else, a list returns the first **30** records. If you only read the first response, the list can look incomplete: records you just added won't appear if they fall after the first 30. Read the paging fields in every list response and keep requesting pages until you reach the last one.
 
-Common patterns you will see:
+### Request parameters
 
-1. **Laravel-style pagination** — Example: `GET /parent_programs` returns an object with a `data` array plus fields such as `current_page`, `last_page`, `per_page`, `total`, `from`, and `to`.
-2. **`data` + `meta` + `links`** — Example: `GET /programs`, `GET /program_signups`, and some attendance listings use an object with `data`, `meta`, and `links` (similar to JSON:API-style envelopes).
-3. **Bare array** — Example: `GET /activities/card-deliveries` is documented as a top-level JSON **array**.
+| Parameter | Default | What it does |
+|-----------|---------|--------------|
+| `page[number]` | `1` | The page to return, starting at 1. |
+| `page[size]` | `30` | How many records to return per page, up to 500. |
 
-If you build a generic client, branch on the documented schema per endpoint rather than assuming one pagination format everywhere.
+The square brackets are part of the parameter name: `?page[number]=2&page[size]=100`. If your HTTP client rejects brackets in a query string, encode them: `?page%5Bnumber%5D=2&page%5Bsize%5D=100`.
+
+A `page[size]` above the maximum is reduced rather than rejected, so check `per_page` in the response to see the size you actually got.
+
+### Paging fields in the response
+
+Paged lists return the records in `data`, with the paging fields beside it at the top level:
+
+```json
+{
+  "data": [ ... ],
+  "current_page": 1,
+  "last_page": 4,
+  "per_page": 30,
+  "total": 112,
+  "from": 1,
+  "to": 30
+}
+```
+
+- **`current_page`** — the page you received.
+- **`last_page`** — the number of the final page.
+- **`per_page`** — the page size used for this response.
+- **`total`** — how many records match your filters across all pages.
+- **`from`** / **`to`** — the position of the first and last record on this page. Both are `null` when the page is empty.
+
+There are more pages while `current_page` is less than `last_page`. A page number past `last_page` returns an empty `data` array, not an error.
+
+### Example: fetch every program
+
+Request the first page with a larger page size:
+
+```bash
+curl -G "https://api.getcommunal.com/api/parent_programs" \
+  --data-urlencode "page[number]=1" \
+  --data-urlencode "page[size]=100" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json"
+```
+
+Then loop until the last page:
+
+```javascript
+async function fetchAll(path, params = {}) {
+  const results = [];
+  let page = 1;
+  let lastPage = 1;
+
+  do {
+    const query = new URLSearchParams({
+      ...params,
+      'page[number]': page,
+      'page[size]': 100,
+    });
+    const res = await fetch(`https://api.getcommunal.com/api${path}?${query}`, {
+      headers: {
+        Authorization: `Bearer ${process.env.COMMUNAL_API_KEY}`,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const body = await res.json();
+    results.push(...body.data);
+    lastPage = body.last_page;
+    page = body.current_page + 1;
+  } while (page <= lastPage);
+
+  return results;
+}
+
+const programs = await fetchAll('/parent_programs');
+```
+
+The same loop in Python:
+
+```python
+import os, requests
+
+def fetch_all(path, params=None):
+    results, page = [], 1
+    while True:
+        query = {**(params or {}), "page[number]": page, "page[size]": 100}
+        res = requests.get(
+            f"https://api.getcommunal.com/api{path}",
+            params=query,
+            headers={
+                "Authorization": f"Bearer {os.environ['COMMUNAL_API_KEY']}",
+                "Accept": "application/json",
+            },
+        )
+        res.raise_for_status()
+        body = res.json()
+        results.extend(body["data"])
+        if body["current_page"] >= body["last_page"]:
+            return results
+        page += 1
+```
+
+### Tips
+
+- Send the same filters and `sort` on every page, or records can be skipped or repeated.
+- If records are created or deleted while you page through a list, items can shift between pages. For a full sync, use a fixed sort such as `created_at` where the endpoint offers one, and de-duplicate by `id`.
+- Prefer filters over large pages when you only need some records. For example, filter registration opportunities by `filter[parent_program_id]` instead of downloading all of them.
+
+### Endpoints with a different shape
+
+A few list endpoints don't use the paged shape above. For example, `GET /activities/card-deliveries` returns `data` and `total` only. Check each operation's response schema in the **API Reference**.
 
 ## Filtering
 

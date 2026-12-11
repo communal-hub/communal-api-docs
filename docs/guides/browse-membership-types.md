@@ -54,6 +54,8 @@ The response includes a paginated list of membership types. Each type contains a
 }
 ```
 
+> **This list is paged.** It returns 30 records per page by default. Set `page[size]` (up to 500) and `page[number]`, and keep requesting pages until `current_page` equals `last_page`. See [Pagination](../using-the-api.md#pagination).
+
 > **Note:** Plan amounts are in cents. Divide by 100 for display — `"2500"` is $25.00.
 
 ## 2. Get a single membership type

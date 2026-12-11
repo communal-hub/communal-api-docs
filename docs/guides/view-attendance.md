@@ -37,9 +37,14 @@ The response includes a paginated list of sheets, each identified by its date an
       "updated_at": "2025-06-16T09:00:00.000000Z"
     }
   ],
-  "meta": { "current_page": 1, "last_page": 1, "per_page": 30, "total": 2 }
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 30,
+  "total": 2
 }
 ```
+
+> **This list is paged.** It returns 30 records per page by default. Set `page[size]` (up to 500) and `page[number]`, and keep requesting pages until `current_page` equals `last_page`. See [Pagination](../using-the-api.md#pagination).
 
 ## 2. Filter sheets by date
 
