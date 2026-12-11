@@ -234,6 +234,82 @@ export function toRedirectsFile(tree) {
   return `${lines.join('\n')}\n`
 }
 
+/**
+ * Brand theme, matching getcommunal.com (communal-web DESIGN.md §2, §3, §5):
+ * communal blue for the brand, white pages, Tailwind grays for text and
+ * hairlines, rounded-lg (0.5rem) corners. Token names are Zudoku's
+ * (docs/customization/colors-theme). Every text pair meets WCAG AA:
+ * light primary #146a9b on white is 5.9:1, dark primary #5ab4e1 under gray-900
+ * text is 7.7:1.
+ */
+const THEME = {
+  light: {
+    background: '#ffffff',
+    foreground: '#111827', // gray-900
+    card: '#ffffff',
+    cardForeground: '#111827',
+    popover: '#ffffff',
+    popoverForeground: '#111827',
+    primary: '#146a9b', // communal-600
+    primaryForeground: '#ffffff',
+    secondary: '#f3f4f6', // gray-100
+    secondaryForeground: '#111827',
+    muted: '#f9fafb', // gray-50
+    mutedForeground: '#4b5563', // gray-600
+    accent: '#e8f4fb', // communal-50
+    accentForeground: '#0f5075', // communal-700
+    destructive: '#dc2626',
+    destructiveForeground: '#ffffff',
+    border: '#e5e7eb', // gray-200
+    input: '#d1d5db', // gray-300
+    ring: '#1984c4', // communal-500
+    radius: '0.5rem',
+  },
+  dark: {
+    background: '#111827', // gray-900
+    foreground: '#f9fafb', // gray-50
+    card: '#111827',
+    cardForeground: '#f9fafb',
+    popover: '#1f2937', // gray-800
+    popoverForeground: '#f9fafb',
+    primary: '#5ab4e1', // communal-300
+    primaryForeground: '#111827',
+    secondary: '#1f2937',
+    secondaryForeground: '#f9fafb',
+    muted: '#1f2937',
+    mutedForeground: '#9ca3af', // gray-400
+    accent: '#0a3350', // communal-800
+    accentForeground: '#d2eaf7', // communal-100
+    destructive: '#dc2626',
+    destructiveForeground: '#ffffff',
+    border: '#374151', // gray-700
+    input: '#4b5563', // gray-600
+    ring: '#5ab4e1',
+    radius: '0.5rem',
+  },
+  // The marketing site declares Inter; code keeps Zudoku's default monospace.
+  fonts: { sans: 'Inter' },
+  // Only what the tokens cannot express: bold, tight headings as on the
+  // marketing site. Plain element selectors, no Zudoku-internal class names.
+  customCss: {
+    'h1, h2, h3': { 'font-weight': '700', 'letter-spacing': '-0.025em', 'text-wrap': 'balance' },
+  },
+}
+
+/** Footer links back to the marketing site. */
+const FOOTER = {
+  columns: [
+    {
+      title: 'Communal',
+      links: [
+        { label: 'Communal home', href: 'https://getcommunal.com' },
+        { label: 'Developers', href: 'https://getcommunal.com/developers' },
+        { label: 'Book a demo', href: 'https://getcommunal.com/demo' },
+      ],
+    },
+  ],
+}
+
 export function toZudokuConfig(tree) {
   return {
     site: {
@@ -246,7 +322,9 @@ export function toZudokuConfig(tree) {
         width: 160,
         href: '/',
       },
+      footer: FOOTER,
     },
+    theme: THEME,
     metadata: {
       // No brand suffix. A page's own title already carries it: the Overview's
       // H1 is the site title, and Zudoku titles every reference tag page
